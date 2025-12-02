@@ -1,0 +1,11 @@
+#include <windows.h>
+
+// Application icon resource
+// Use the repository icon at res/appicon.ico and expose it as IDI_APP
+IDI_APP ICON "appicon.ico"
+
+// Embed primary CSV into the executable for fast startup and portability
+DBCSV RCDATA "../db/strains-kushy_api.2017-11-14.csv"
+
+// Embed HTML documentation for offline Help → Documentation
+DOCSHTML RCDATA "../docs/index.html"

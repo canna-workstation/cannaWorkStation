@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cannabis Work Station – Documentation</title>
+  <style>
+    :root{
+      --bg:#0f1216; --panel:#171b21; --muted:#9aa4b2; --fg:#e6edf3;
+      --acc:#6ad17a; --acc2:#70baff; --border:#222831; --code:#0b0f14;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:14px/1.55 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol}
+    a{color:var(--acc2);text-decoration:none} a:hover{text-decoration:underline}
+    header{background:linear-gradient(90deg,var(--panel),#10131a);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+    .wrap{max-width:1000px;margin:0 auto;padding:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#27ae60,#2ecc71);box-shadow:0 0 0 2px #0c0,f inset 0 0 30px rgba(0,0,0,.3)}
+    nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+    nav a{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.02)}
+    main{padding:20px}
+    section{border:1px solid var(--border);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));padding:20px;margin:16px 0}
+    h1,h2,h3{line-height:1.25;margin:0 0 10px}
+    h1{font-size:28px} h2{font-size:20px;color:#fff} h3{font-size:16px;color:#fff}
+    p{margin:10px 0;color:var(--fg)}
+    ul{margin:10px 0 10px 18px}
+    li{margin:6px 0}
+    .muted{color:var(--muted)}
+    code, pre{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    code{background:var(--code);color:#d2dee6;border:1px solid var(--border);padding:.1rem .3rem;border-radius:6px}
+    pre{background:var(--code);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto}
+    table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+    th{background:rgba(255,255,255,.04)}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#1e232b;border:1px solid var(--border);color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    footer{padding:30px 20px;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 style="margin:0">Cannabis Work Station</h1>
+          <div class="muted">Strain browser and Cannabis calculator</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#build">Build</a>
+        <a href="#run">Run</a>
+        <a href="#usage">Usage</a>
+        <a href="#calculators">Calculators</a>
+        <a href="#data">Data</a>
+        <a href="#settings">Settings</a>
+        <a href="#source">Source</a>
+        <a href="#help">Help</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="intro">
+      <p>
+        Strain browser and Cannabis calculator. A fast, single-file Win32 app for browsing a cannabis strains CSV and running grow calculators. The primary CSV is embedded into the executable for easy redistribution; you can also open and edit CSVs from disk.
+      </p>
+      <div class="grid">
+        <div class="badge">Single-file EXE</div>
+        <div class="badge">Unicode CSV</div>
+        <div class="badge">Multithreaded filtering</div>
+        <div class="badge">Wine-friendly UI</div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <ul>
+        <li><b>Embedded CSV</b>: Resource-embedded database (<code>DBCSV</code>) for single-file distribution; falls back to <code>db/*.csv</code> if not embedded.</li>
+        <li><b>Unicode + Robust CSV</b>: UTF-8 + BOM handling, quoted fields, large-file support.</li>
+        <li><b>Search & Filters</b>: Full-text search, <b>Breeders</b> window with live search, <b>Advanced Search</b> dialog with category checkboxes.</li>
+        <li><b>Columns & Sorting</b>: Show/hide columns; sort on header click (toggle asc/desc).</li>
+        <li><b>Editing</b>: In-place cell edit, <b>Add New Strain</b> window with basic validation.</li>
+        <li><b>Export & Backup</b>: Export Filtered View; Quick Backup with rotation; manual Backup.</li>
+        <li><b>Progress UI</b>: Two distinct bars (Processing vs Rendering); single loading dialog.</li>
+        <li><b>Multithreaded Filtering</b>: Adaptive thread count with CPU/Threads readout.</li>
+        <li><b>Persistent Settings</b>: INI at <code>%APPDATA%\CannaWS\settings.ini</code>.</li>
+        <li><b>Calculators</b>: Punnett (multi-locus), Nutrient (ppm from N-P-K labels), NPK, Yield/Height (heuristic), Timelines, Light (PPFD/DLI), Grams/area, Measurement, Water.</li>
+        <li><b>Help & Docs</b>: Help → Documentation (embedded HTML), Help → About (icon and credits).</li>
+        <li><b>Program Icon</b>: Embedded <code>appicon.ico</code> used for the executable and About window.</li>
+      </ul>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard Shortcuts</h2>
+      <table>
+        <thead>
+          <tr><th>Shortcut</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Ctrl+O</code></td><td>Open CSV…</td></tr>
+          <tr><td><code>Ctrl+S</code></td><td>Save</td></tr>
+          <tr><td><code>Ctrl+R</code></td><td>Reload CSV…</td></tr>
+          <tr><td><code>Ctrl+E</code></td><td>Export Filtered View…</td></tr>
+          <tr><td><code>Ctrl+B</code></td><td>Breeders…</td></tr>
+          <tr><td><code>Ctrl+W</code></td><td>Water Calculator</td></tr>
+          <tr><td><code>Ctrl+N</code></td><td>Add New Strain…</td></tr>
+          <tr><td><code>Ctrl+L</code></td><td>Columns…</td></tr>
+          <tr><td><code>Ctrl+Shift+B</code></td><td>Quick Backup (timestamp)</td></tr>
+          <tr><td><code>F1</code></td><td>About</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2>Build</h2>
+      <h3>MinGW cross-compile (macOS/Linux)</h3>
+      <p class="muted">Requires <code>x86_64-w64-mingw32-g++</code> and <code>windres</code>.</p>
+      <pre><code class="language-bash">make</code></pre>
+      <p>Output: <code>cannaWorkStation.exe</code></p>
+      <ul>
+        <li>Resource compiled to COFF and linked: <code>DBCSV</code> RCDATA (embedded CSV).</li>
+        <li>Static runtime: <code>-static-libgcc -static-libstdc++</code> for single-file distribution.</li>
+      </ul>
+      <h3>Visual Studio (Windows)</h3>
+      <ul>
+        <li>Open <code>CannaWS.sln</code>, build <code>Release|x64</code>.</li>
+        <li>Links <code>comctl32</code>, <code>comdlg32</code>, <code>shlwapi</code>.</li>
+      </ul>
+    </section>
+
+    <section id="run">
+      <h2>Run</h2>
+      <ul>
+        <li><b>Windows</b>: Double-click <code>cannaWorkStation.exe</code></li>
+        <li><b>macOS/Linux</b>: <code>wine cannaWorkStation.exe</code></li>
+      </ul>
+    </section>
+
+    <section id="usage">
+      <h2>Usage</h2>
+      <ul>
+        <li><b>Getting Started</b>:
+          <ol>
+            <li>Launch the app. The embedded CSV loads automatically.</li>
+            <li>Use the search box to filter across all columns.</li>
+            <li>Click column headers to sort (click again to toggle asc/desc).</li>
+            <li>Open View → Columns… to toggle visibility (single‑click checklist; resizable).</li>
+            <li>Open Filters → Breeders… for breeder filtering; Filters → Advanced Search… for scoped queries.</li>
+            <li>Double‑click a cell to edit, or use Edit → Add New Strain…</li>
+            <li>File → Save/Save As… to persist edits. Prompt appears on exit if unsaved.</li>
+            <li>File → Export Filtered View… to output the current view; use Quick Backup for timestamped backups.</li>
+          </ol>
+        </li>
+        <li><b>Show All</b>: Filters → Show All clears search, breeder filter, Advanced Search, and sorting; refreshes all views.</li>
+        <li><b>Progress</b>: A single loading dialog shows Processing and Rendering progress bars separately.</li>
+      </ul>
+    </section>
+
+    <section id="calculators">
+      <h2>Calculators</h2>
+      <ul>
+        <li><b>Punnett Square</b>: Enter multi-locus genotypes (e.g., <code>AaBb</code> × <code>Aabb</code>). Shows gametes, genotype frequencies, and a grid (when small).</li>
+        <li><b>Nutrient Levels</b>: Enter N‑P‑K label (N‑P<sub>2</sub>O<sub>5</sub>‑K<sub>2</sub>O), dose per L (g or mL + density). Reports elemental N/P/K ppm and totals with approximate veg/flower ranges.</li>
+        <li><b>NPK Ratio</b>: Normalizes N:P:K to a simple integer ratio; shows percentages.</li>
+        <li><b>Light</b>: Provide watts and area; estimates W/sqft, PPFD, and DLI (veg/flower) using default efficacy and utilization.</li>
+        <li><b>Yield & Height (EXP)</b>: Heuristic yield derived from PPFD and strain factor; rough height estimate influenced by W/sqft.</li>
+        <li><b>Grams per Area</b>: Converts total grams and area into g/sqft and g/m².</li>
+        <li><b>Measurement</b>: Converts between mass, volume, length, area, and temperature units.</li>
+        <li><b>Water</b>: Simple water mixing and conversions (basic guidance window).</li>
+      </ul>
+    </section>
+
+    <section id="data">
+      <h2>Data & Encoding</h2>
+      <ul>
+        <li>UTF-8 with BOM detection; quoted fields; preserves BOM on save.</li>
+        <li>Embedded CSV preferred on startup, fallback to <code>db/*.csv</code>.</li>
+      </ul>
+    </section>
+
+    <section id="settings">
+      <h2>Settings</h2>
+      <p>Stored at <code>%APPDATA%\CannaWS\settings.ini</code>. Persists:</p>
+      <ul>
+        <li>Window size/position</li>
+        <li>Visible columns</li>
+        <li>Breeder UI preferences (min visible)</li>
+        <li>Last breeder</li>
+      </ul>
+    </section>
+
+    <section id="source">
+      <h2>Source Layout</h2>
+      <ul>
+        <li><code>src/main.cpp</code>: Entry point, window class, accelerators, window placement.</li>
+        <li><code>src/ui.cpp</code>: Core UI (menus, dialogs), CSV load/save, list population, filtering, sorting, columns, editing, export/backup, dual progress bars.</li>
+        <li><code>src/utils.*</code>: INI settings helpers, utilities.</li>
+        <li><code>src/theme.*</code>: UI fonts/theme, icon helpers.</li>
+        <li><code>src/calc_windows.cpp</code>: Calculator windows (Water and more).</li>
+        <li><code>src/calculators/*</code>: Individual calculator implementations.</li>
+        <li><code>res/app.rc</code>: Resource embedding (CSV/icon).</li>
+        <li><code>Makefile</code>: MinGW-w64 static build; RC → COFF linking.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>Help</h2>
+      <ul>
+        <li><b>Help → Documentation</b>: Opens this embedded HTML documentation for offline use.</li>
+        <li><b>Help → About</b>: Shows credits and the program icon.</li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Mentioned on <b>overgrow.com</b> and <b>icmag.com</b>. All tools and data are provided as-is.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Cannabis Work Station
+  </footer>
+</body>
+</html>
